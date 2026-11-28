@@ -226,8 +226,8 @@ internal sealed class MainForm : Form
         }
         catch (Exception ex)
         {
-            SetStatus("未替换文字：" + ex.Message, true);
-            Notify("未替换文字", ex.Message, ToolTipIcon.Warning);
+            SetStatus("润色未完成：" + ex.Message, true);
+            Notify("润色提示", ex.Message, ToolTipIcon.Warning);
         }
         finally { _busy = false; }
     }
