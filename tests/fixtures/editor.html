@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>输入框测试</title>
+  <style>
+    body { margin: 40px; font: 17px/1.6 sans-serif; }
+    textarea, [contenteditable] { display: block; width: min(700px, 90vw); min-height: 140px; margin: 10px 0 26px; padding: 12px; border: 1px solid #999; font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>输入框测试</h1>
+  <label for="plain">普通多行输入框</label>
+  <textarea id="plain"></textarea>
+  <label for="rich">可编辑内容</label>
+  <div id="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="可编辑内容"></div>
+</body>
+</html>
