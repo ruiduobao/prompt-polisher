@@ -216,11 +216,12 @@ internal sealed class MainForm : Form
         _busy = true;
         try
         {
-            InputSnapshot snapshot = InputService.Capture();
             AppSettings settings = AppSettings.LoadOrCreate();
+            SetStatus("正在读取输入框，请松开快捷键…", false);
+            InputSnapshot snapshot = await InputService.CaptureAsync();
             SetStatus("正在润色，请保持输入框和文字不变…", false);
             string result = await ModelClient.PolishAsync(snapshot.Text, settings, CancellationToken.None);
-            InputService.ReplaceIfUnchanged(snapshot, result);
+            await InputService.ReplaceIfUnchangedAsync(snapshot, result);
             SetStatus("润色完成  ·  全局快捷键 Ctrl + Shift + Q", false);
             Notify("润色完成", "已替换当前输入框内容，请核对事实和数字。", ToolTipIcon.Info);
         }
